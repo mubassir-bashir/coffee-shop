@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Milk Brew Coffee House — Specialty Coffee, Soft-Open</title>
+<meta name="description" content="Milk Brew Coffee House — specialty coffee shop. Home of the Milk Brew: coffee steeped in milk overnight, smooth and creamy. Beans from Black & White Coffee Roasters, Raleigh, NC." />
+<meta property="og:image" content="https://images.pexels.com/photos/2159153/pexels-photo-2159153.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" />
+<meta name="theme-color" content="#241811" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   MILK BREW COFFEE HOUSE — single-file build
+   Palette + tokens
+   ============================================================ */
+:root{
+  --cream:#F7EBD9;
+  --cream-deep:#F1DFC4;
+  --espresso:#241811;
+  --espresso-soft:#3A2A1D;
+  --gold:#C08A3E;
+  --gold-bright:#D9A24F;
+  --white:#FFFDF9;
+  --muted:#8A7A68;
+
+  --font-script:'Caveat',cursive;
+  --font-serif:'Fraunces',Georgia,serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+
+  --nav-h:64px;
+  --r-lg:28px;
+  --r-md:18px;
+  --r-sm:12px;
+  --shadow-soft:0 18px 50px -20px rgba(36,24,17,.35);
+  --shadow-card:0 12px 30px -12px rgba(36,24,17,.25);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  color:var(--espresso);
+  background:var(--cream);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font:inherit}
+a{color:inherit;text-decoration:none}
+section{scroll-margin-top:calc(var(--nav-h) + 16px)}
+
+/* focus-visible — gold accent outline everywhere */
+:focus-visible{outline:2.5px solid var(--gold-bright);outline-offset:3px;border-radius:6px}
+
+/* layout */
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.section{padding:clamp(64px,9vw,120px) 0;position:relative}
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;
+  display:inline-flex;align-items:center;gap:.6em;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);display:inline-block}
+h1,h2,h3{font-family:var(--font-serif);font-weight:600;line-height:1.12;margin:0;letter-spacing:-.01em}
+.script{font-family:var(--font-script);font-weight:600;line-height:1;letter-spacing:0}
+.mono{font-family:var(--font-mono)}
+.muted{color:var(--muted)}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:fixed;top:14px;left:50%;transform:translateX(-50%);
+  width:min(1120px,94vw);z-index:60;
+  background:rgba(36,24,17,.92);
+  backdrop-filter:blur(14px);
+  border-radius:999px;
+  padding:10px 14px 10px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  box-shadow:0 10px 30px -12px rgba(36,24,17,.5);
+  border:1px solid rgba(199,138,62,.25);
+}
+.nav-logo{font-family:var(--font-script);font-size:1.7rem;color:var(--white);line-height:1;white-space:nowrap}
+.nav-logo b{color:var(--gold-bright);font-weight:600}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{
+  font-size:.82rem;font-weight:500;color:var(--cream);
+  padding:8px 14px;border-radius:999px;transition:background .25s var(--ease),color .25s var(--ease);
+}
+.nav-links a:hover{background:rgba(247,235,217,.1);color:var(--gold-bright)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-cart{
+  position:relative;display:grid;place-items:center;
+  width:42px;height:42px;border-radius:999px;
+  background:var(--gold);color:var(--espresso);
+  transition:transform .25s var(--ease),background .25s var(--ease);
+}
+.nav-cart:hover{transform:translateY(-2px);background:var(--gold-bright)}
+.nav-cart .dot{
+  position:absolute;top:-2px;right:-2px;
+  background:var(--white);color:var(--espresso);
+  font-family:var(--font-mono);font-size:.62rem;font-weight:600;
+  min-width:18px;height:18px;border-radius:999px;display:grid;place-items:center;padding:0 4px;
+  border:2px solid var(--espresso);
+}
+.nav-burger{display:none;width:42px;height:42px;border-radius:999px;background:rgba(247,235,217,.08);color:var(--cream)}
+.nav-burger svg{width:22px;height:22px;margin:auto}
+
+/* mobile overlay */
+.mobile-menu{
+  position:fixed;inset:0;z-index:55;
+  background:var(--espresso);color:var(--cream);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  opacity:0;pointer-events:none;transform:translateY(-12px);
+  transition:opacity .35s var(--ease),transform .35s var(--ease);
+}
+.mobile-menu.open{opacity:1;pointer-events:auto;transform:none}
+.mobile-menu a{
+  font-family:var(--font-serif);font-size:2rem;color:var(--cream);padding:10px 20px;
+  transition:color .2s var(--ease);
+}
+.mobile-menu a:hover{color:var(--gold-bright)}
+.mobile-menu .mm-close{position:absolute;top:22px;right:22px;color:var(--cream);width:46px;height:46px;border-radius:999px;background:rgba(247,235,217,.08)}
+.mobile-menu .mm-close svg{width:24px;height:24px;margin:auto}
+
+/* ---------- HERO ---------- */
+.hero{padding-top:calc(var(--nav-h) + 60px);padding-bottom:40px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero-copy h1{font-size:clamp(3rem,8vw,6rem)}
+.hero-copy h1 .l2{display:block;color:var(--gold)}
+.hero-desc{max-width:46ch;margin:22px 0 26px;font-size:1.05rem;color:var(--espresso-soft)}
+.price-row{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+.price-now{font-family:var(--font-mono);font-size:2rem;font-weight:600;color:var(--espresso)}
+.price-was{font-family:var(--font-mono);font-size:1.1rem;color:var(--muted);text-decoration:line-through}
+.price-tag{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);background:rgba(199,138,62,.12);padding:4px 10px;border-radius:999px;margin-left:6px}
+
+.size-row{display:flex;gap:8px;margin-bottom:22px}
+.size-btn{
+  font-family:var(--font-mono);font-size:.74rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  padding:10px 16px;border-radius:999px;border:1.5px solid rgba(36,24,17,.18);
+  color:var(--espresso-soft);background:transparent;transition:all .25s var(--ease);
+}
+.size-btn:hover{border-color:var(--gold)}
+.size-btn.active{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+
+.controls-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.stepper{
+  display:flex;align-items:center;gap:4px;
+  border:1.5px solid rgba(36,24,17,.18);border-radius:999px;padding:4px;
+}
+.stepper button{
+  width:38px;height:38px;border-radius:999px;font-size:1.2rem;font-weight:600;
+  color:var(--espresso);transition:background .2s var(--ease);
+}
+.stepper button:hover{background:rgba(36,24,17,.08)}
+.stepper button:disabled{opacity:.3;cursor:not-allowed}
+.stepper .val{font-family:var(--font-mono);font-weight:600;min-width:30px;text-align:center}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--espresso);color:var(--cream);
+  padding:15px 30px;border-radius:999px;font-weight:600;font-size:.95rem;
+  transition:transform .25s var(--ease),background .25s var(--ease),box-shadow .25s var(--ease);
+  box-shadow:0 14px 30px -12px rgba(36,24,17,.5);
+}
+.btn-primary:hover{transform:translateY(-3px);background:var(--espresso-soft);box-shadow:0 18px 36px -10px rgba(36,24,17,.55)}
+.btn-primary svg{width:18px;height:18px}
+
+/* hero visual */
+.hero-visual{position:relative;perspective:1000px}
+.hero-photo-wrap{
+  position:relative;border-radius:var(--r-lg);overflow:hidden;
+  transform-style:preserve-3d;transition:transform .25s var(--ease);
+  box-shadow:var(--shadow-soft);
+  aspect-ratio:4/5;
+}
+.hero-photo-wrap img{width:100%;height:100%;object-fit:cover}
+.hero-badge{
+  position:absolute;bottom:-18px;left:-18px;z-index:3;
+  background:var(--white);color:var(--espresso);
+  padding:14px 20px;border-radius:18px;
+  box-shadow:var(--shadow-card);
+  display:flex;align-items:center;gap:12px;
+  animation:floatBadge 4s ease-in-out infinite;
+}
+.hero-badge .b-ico{
+  width:38px;height:38px;border-radius:999px;background:var(--gold);display:grid;place-items:center;color:var(--espresso)
+}
+.hero-badge .b-ico svg{width:20px;height:20px}
+.hero-badge .b-t{font-family:var(--font-script);font-size:1.5rem;line-height:.9}
+.hero-badge .b-s{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+@keyframes floatBadge{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* SVG splash behind hero */
+.splash{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:visible}
+.droplet{transform-origin:center;animation:droplet 3s ease-in-out infinite}
+.droplet.d2{animation-delay:.6s}
+.droplet.d3{animation-delay:1.2s}
+.droplet.d4{animation-delay:1.8s}
+.droplet.d5{animation-delay:2.4s}
+@keyframes droplet{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-14px);opacity:1}}
+
+/* ---------- CHOOSE COFFEE ---------- */
+.choose{background:var(--cream-deep)}
+.section-head{max-width:680px;margin-bottom:clamp(32px,5vw,56px)}
+.section-head h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-top:14px}
+.section-head .script{font-size:1.5rem;color:var(--gold);display:block;margin-bottom:4px}
+
+.choose-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,60px);align-items:center}
+.choose-list{display:flex;flex-direction:column;gap:10px}
+.opt-row{
+  display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;
+  padding:18px 22px;border-radius:var(--r-md);
+  background:var(--white);border:1.5px solid transparent;
+  transition:all .3s var(--ease);cursor:pointer;text-align:left;width:100%;
+}
+.opt-row:hover{border-color:rgba(199,138,62,.4);transform:translateX(4px)}
+.opt-row.active{background:var(--espresso);color:var(--cream);border-color:var(--gold)}
+.opt-row.active .opt-price{color:var(--gold-bright)}
+.opt-row.active .opt-notes{color:rgba(247,235,217,.7)}
+.opt-name{font-family:var(--font-serif);font-size:1.25rem;font-weight:600}
+.opt-notes{font-size:.82rem;color:var(--muted);margin-top:2px}
+.opt-price{font-family:var(--font-mono);font-weight:600;font-size:1rem}
+
+.choose-stage{
+  position:relative;aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;
+  background:var(--espresso);box-shadow:var(--shadow-soft);
+}
+.choose-stage .stage-img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transform:rotateY(18deg) scale(1.04);
+  transition:opacity .6s var(--ease),transform .6s var(--ease);
+}
+.choose-stage .stage-img.active{opacity:1;transform:rotateY(0) scale(1)}
+.choose-stage .stage-tag{
+  position:absolute;left:24px;bottom:24px;right:24px;z-index:2;color:var(--cream);
+}
+.choose-stage .stage-tag .st-name{font-family:var(--font-script);font-size:2rem;line-height:1}
+.choose-stage .stage-tag .st-notes{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-bright);margin-top:6px}
+.choose-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(36,24,17,.7),transparent 55%);pointer-events:none}
+
+/* ---------- MENU ---------- */
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px)}
+.menu-col h3{font-family:var(--font-serif);font-size:1.5rem;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.menu-col h3::after{content:"";flex:1;height:1px;background:rgba(36,24,17,.15)}
+.menu-item{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed rgba(36,24,17,.12)}
+.menu-item .mi-name{font-weight:500}
+.menu-item .mi-desc{font-size:.8rem;color:var(--muted);display:block}
+.menu-item .mi-price{font-family:var(--font-mono);font-weight:600;color:var(--espresso-soft);white-space:nowrap}
+
+.pourover-block{margin-top:clamp(40px,6vw,70px);padding-top:clamp(32px,5vw,48px);border-top:1px solid rgba(36,24,17,.12)}
+.pourover-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+.origin-card{
+  background:var(--white);border-radius:var(--r-md);padding:22px;
+  box-shadow:var(--shadow-card);position:relative;overflow:hidden;
+}
+.origin-card .splash-accent{position:absolute;top:-20px;right:-20px;width:90px;height:90px;opacity:.18;pointer-events:none}
+.oc-origin{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.oc-name{font-family:var(--font-serif);font-size:1.3rem;font-weight:600;margin:4px 0 2px}
+.oc-farmer{font-size:.8rem;color:var(--muted);font-style:italic}
+.oc-notes{font-size:.84rem;color:var(--espresso-soft);margin:12px 0 16px}
+.flavor-bar{margin-top:14px}
+.fb-labels{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.fb-track{position:relative;height:6px;border-radius:999px;background:linear-gradient(to right,var(--gold-bright),var(--espresso))}
+.fb-dot{position:absolute;top:50%;width:16px;height:16px;border-radius:999px;background:var(--white);border:3px solid var(--gold);transform:translate(-50%,-50%);box-shadow:0 2px 6px rgba(36,24,17,.25)}
+.fb-row+.fb-row{margin-top:12px}
+
+.menu-footnote{margin-top:36px;font-size:.85rem;color:var(--muted);max-width:60ch}
+.menu-footnote a{color:var(--gold);text-decoration:underline}
+
+/* ---------- STORY ---------- */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px);align-items:center}
+.story-photo{border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-soft);aspect-ratio:4/3}
+.story-photo img{width:100%;height:100%;object-fit:cover}
+.story-copy p{font-size:1.05rem;color:var(--espresso-soft);margin:0 0 16px}
+.stats{display:flex;gap:clamp(16px,3vw,40px);margin-top:32px;flex-wrap:wrap}
+.stat .n{font-family:var(--font-serif);font-size:2.6rem;font-weight:700;color:var(--gold);line-height:1}
+.stat .l{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+
+/* ---------- TAKE IT HOME ---------- */
+.take{background:var(--espresso);color:var(--cream)}
+.take .section-head h2{color:var(--cream)}
+.take .eyebrow{color:var(--gold-bright)}
+.take .eyebrow::before{background:var(--gold-bright)}
+.take-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px);align-items:center}
+.take-photo{border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow-soft)}
+.take-photo img{width:100%;height:100%;object-fit:cover}
+.take-copy p{color:rgba(247,235,217,.8);margin:0 0 16px}
+.bag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(28px,4vw,40px)}
+.bag-card{
+  position:relative;background:rgba(247,235,217,.06);border:1px solid rgba(199,138,62,.25);
+  border-radius:var(--r-md);padding:24px;overflow:hidden;
+  display:flex;flex-direction:column;gap:14px;
+}
+.bag-card .splash-accent{position:absolute;top:-30px;right:-30px;width:120px;height:120px;opacity:.16;pointer-events:none}
+.bag-name{font-family:var(--font-serif);font-size:1.25rem;font-weight:600;color:var(--cream)}
+.bag-desc{font-size:.82rem;color:rgba(247,235,217,.6);flex:1}
+.bag-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bag-price{font-family:var(--font-mono);font-weight:600;color:var(--gold-bright)}
+.bag-add{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-mono);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:9px 16px;border-radius:999px;background:var(--gold);color:var(--espresso);
+  transition:background .25s var(--ease),transform .25s var(--ease);
+}
+.bag-add:hover{background:var(--gold-bright);transform:translateY(-2px)}
+.bag-add.added{background:#5a8a52;color:var(--white)}
+.bag-add .check{display:none}
+.bag-add.added .check{display:inline}
+.bag-add.added .add-label{display:none}
+
+/* ---------- TESTIMONIALS ---------- */
+.tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tst-card{background:var(--white);border-radius:var(--r-md);padding:28px;box-shadow:var(--shadow-card)}
+.stars{display:flex;gap:3px;color:var(--gold);margin-bottom:14px}
+.stars svg{width:18px;height:18px}
+.tst-quote{font-family:var(--font-serif);font-size:1.05rem;line-height:1.5;color:var(--espresso);margin:0 0 18px}
+.tst-name{font-weight:600}
+.tst-role{font-size:.82rem;color:var(--muted)}
+
+/* ---------- VISIT ---------- */
+.visit{background:var(--cream-deep)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,56px);align-items:stretch}
+.hours-list{display:flex;flex-direction:column;gap:6px;margin:24px 0}
+.hours-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(36,24,17,.12);font-family:var(--font-mono);font-size:.88rem}
+.hours-row .closed{color:var(--muted)}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1.5px solid var(--espresso);color:var(--espresso);
+  padding:13px 26px;border-radius:999px;font-weight:600;font-size:.9rem;
+  transition:all .25s var(--ease);
+}
+.btn-outline:hover{background:var(--espresso);color:var(--cream)}
+.btn-outline svg{width:18px;height:18px}
+.map-box{
+  position:relative;border-radius:var(--r-lg);overflow:hidden;min-height:340px;
+  background:linear-gradient(rgba(36,24,17,.55),rgba(36,24,17,.7)),url('https://images.pexels.com/photos/11385490/pexels-photo-11385490.jpeg?auto=compress&cs=tinysrgb&h=650&w=940') center/cover;
+  display:flex;align-items:center;justify-content:center;
+}
+.map-pin{display:flex;flex-direction:column;align-items:center;color:var(--cream);text-align:center}
+.map-pin .pin-ico{width:54px;height:54px;border-radius:999px;background:var(--gold);display:grid;place-items:center;color:var(--espresso);box-shadow:0 10px 24px rgba(0,0,0,.4);animation:floatBadge 3.5s ease-in-out infinite}
+.map-pin .pin-ico svg{width:26px;height:26px}
+.map-pin .pin-addr{margin-top:14px;font-family:var(--font-serif);font-size:1.2rem}
+.map-pin .pin-city{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-bright);margin-top:4px}
+
+/* ---------- MEET BRU ---------- */
+.bru{background:var(--white)}
+.bru-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px);align-items:center}
+.bru-features{display:flex;flex-direction:column;gap:18px;margin-top:28px}
+.bru-feat{display:flex;gap:16px;align-items:flex-start}
+.bru-feat .bf-ico{flex:none;width:44px;height:44px;border-radius:14px;background:var(--cream-deep);color:var(--gold);display:grid;place-items:center}
+.bru-feat .bf-ico svg{width:22px;height:22px}
+.bru-feat h4{font-family:var(--font-serif);font-size:1.1rem;margin:0 0 4px}
+.bru-feat p{margin:0;font-size:.9rem;color:var(--muted)}
+
+.chat-mock{
+  background:var(--espresso);border-radius:24px;padding:20px;
+  box-shadow:var(--shadow-soft);max-width:380px;margin-inline:auto;
+}
+.chat-mock .cm-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(247,235,217,.12);margin-bottom:16px}
+.chat-mock .cm-ava{width:42px;height:42px;border-radius:999px;background:var(--gold);display:grid;place-items:center;color:var(--espresso);font-family:var(--font-script);font-size:1.4rem;font-weight:700}
+.chat-mock .cm-name{font-weight:600;color:var(--cream);font-size:.95rem}
+.chat-mock .cm-status{font-size:.72rem;color:var(--gold-bright);display:flex;align-items:center;gap:6px}
+.chat-mock .cm-status::before{content:"";width:7px;height:7px;border-radius:999px;background:#7ec16f}
+.cm-bubble{max-width:80%;padding:11px 16px;border-radius:16px;font-size:.85rem;margin-bottom:10px}
+.cm-bubble.bot{background:rgba(247,235,217,.1);color:var(--cream);border-bottom-left-radius:4px}
+.cm-bubble.user{background:var(--gold);color:var(--espresso);border-bottom-right-radius:4px;margin-left:auto}
+.cm-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.cm-chip{font-family:var(--font-mono);font-size:.66rem;padding:7px 12px;border-radius:999px;background:rgba(247,235,217,.08);color:var(--cream);border:1px solid rgba(199,138,62,.3)}
+
+/* ---------- NEWSLETTER ---------- */
+.news{background:var(--cream-deep);text-align:center}
+.news .section-head{margin-inline:auto;text-align:center}
+.news-form{display:flex;gap:10px;max-width:480px;margin:28px auto 0;flex-wrap:wrap;justify-content:center}
+.news-form input{
+  flex:1;min-width:220px;padding:14px 20px;border-radius:999px;
+  border:1.5px solid rgba(36,24,17,.18);background:var(--white);color:var(--espresso);
+}
+.news-form input::placeholder{color:var(--muted)}
+.news-form button{
+  padding:14px 28px;border-radius:999px;background:var(--espresso);color:var(--cream);font-weight:600;
+  transition:background .25s var(--ease),transform .25s var(--ease);
+}
+.news-form button:hover{background:var(--espresso-soft);transform:translateY(-2px)}
+.news-form button.subscribed{background:#5a8a52}
+.news-note{font-size:.78rem;color:var(--muted);margin-top:14px}
+
+/* ---------- FINAL CTA ---------- */
+.cta{background:var(--espresso);color:var(--cream);text-align:center;padding:clamp(70px,10vw,130px) 0}
+.cta h2{font-family:var(--font-script);font-size:clamp(3.5rem,10vw,7rem);color:var(--gold-bright);line-height:1}
+.cta p{color:rgba(247,235,217,.7);max-width:48ch;margin:18px auto 32px}
+.cta .btn-primary{background:var(--gold);color:var(--espresso)}
+.cta .btn-primary:hover{background:var(--gold-bright)}
+
+/* ---------- FOOTER ---------- */
+.footer{background:var(--espresso);color:rgba(247,235,217,.7);padding:60px 0 28px}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(247,235,217,.1)}
+.footer-logo{font-family:var(--font-script);font-size:2rem;color:var(--cream)}
+.footer-logo b{color:var(--gold-bright)}
+.footer-tag{font-size:.88rem;margin-top:10px;max-width:30ch}
+.footer-col h5{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-bright);margin:0 0 14px}
+.footer-col a{display:block;font-size:.88rem;padding:5px 0;transition:color .2s var(--ease)}
+.footer-col a:hover{color:var(--gold-bright)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:22px;font-size:.78rem;font-family:var(--font-mono)}
+
+/* ---------- CHAT WIDGET ---------- */
+.chat-launch{
+  position:fixed;bottom:24px;right:24px;z-index:50;
+  width:60px;height:60px;border-radius:999px;
+  background:var(--gold);color:var(--espresso);
+  display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(36,24,17,.5);
+  transition:transform .3s var(--ease);
+}
+.chat-launch:hover{transform:scale(1.08) translateY(-2px)}
+.chat-launch svg{width:26px;height:26px}
+.chat-launch .pulse{position:absolute;inset:0;border-radius:999px;border:2px solid var(--gold);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+
+.chat-panel{
+  position:fixed;bottom:96px;right:24px;z-index:51;
+  width:min(360px,calc(94vw - 36px));
+  background:var(--white);border-radius:20px;overflow:hidden;
+  box-shadow:0 24px 60px -12px rgba(36,24,17,.45);
+  transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;
+  transform-origin:bottom right;
+  transition:transform .35s var(--ease),opacity .35s var(--ease);
+}
+.chat-panel.open{transform:none;opacity:1;pointer-events:auto}
+.chat-head{background:var(--espresso);color:var(--cream);padding:16px 20px;display:flex;align-items:center;gap:12px}
+.chat-head .ch-ava{width:40px;height:40px;border-radius:999px;background:var(--gold);display:grid;place-items:center;color:var(--espresso);font-family:var(--font-script);font-size:1.4rem;font-weight:700}
+.chat-head .ch-name{font-weight:600}
+.chat-head .ch-sub{font-size:.72rem;color:var(--gold-bright)}
+.chat-head .ch-close{margin-left:auto;width:32px;height:32px;border-radius:999px;color:var(--cream)}
+.chat-head .ch-close svg{width:18px;height:18px}
+.chat-body{padding:16px 18px;background:var(--cream);max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.chat-msg{max-width:82%;padding:10px 14px;border-radius:14px;font-size:.85rem;line-height:1.45}
+.chat-msg.bot{background:var(--white);color:var(--espresso);border-bottom-left-radius:4px;box-shadow:0 2px 8px rgba(36,24,17,.06)}
+.chat-msg.user{background:var(--espresso);color:var(--cream);border-bottom-right-radius:4px;align-self:flex-end}
+.chat-chips{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;background:var(--cream);border-top:1px solid rgba(36,24,17,.06)}
+.chat-chip{font-family:var(--font-mono);font-size:.66rem;padding:7px 12px;border-radius:999px;background:var(--white);color:var(--espresso-soft);border:1px solid rgba(36,24,17,.12);transition:all .2s var(--ease)}
+.chat-chip:hover{background:var(--gold);color:var(--espresso);border-color:var(--gold)}
+.chat-input-row{display:flex;gap:8px;padding:12px 14px;background:var(--white);border-top:1px solid rgba(36,24,17,.08)}
+.chat-input-row input{flex:1;padding:11px 16px;border-radius:999px;border:1.5px solid rgba(36,24,17,.15);background:var(--cream)}
+.chat-input-row button{width:42px;height:42px;border-radius:999px;background:var(--espresso);color:var(--cream);display:grid;place-items:center;flex:none}
+.chat-input-row button svg{width:18px;height:18px}
+
+/* ---------- SCROLL REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(40px) rotateX(6deg);transition:opacity .7s var(--ease),transform .7s var(--ease);transform-origin:top}
+.reveal.side{transform:translateX(-40px) rotateY(6deg);transform-origin:left}
+.reveal.pop{transform:scale(.94) translateZ(-20px)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:920px){
+  .hero-grid,.choose-grid,.story-grid,.take-grid,.bru-grid,.visit-grid{grid-template-columns:1fr}
+  .hero-visual{order:-1;max-width:480px;margin-inline:auto;width:100%}
+  .choose-stage{max-width:480px;margin-inline:auto;width:100%}
+  .menu-grid{grid-template-columns:1fr}
+  .pourover-grid{grid-template-columns:repeat(2,1fr)}
+  .bag-grid{grid-template-columns:1fr}
+  .tst-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr;gap:28px}
+  .nav-links{display:none}
+  .nav-burger{display:grid;place-items:center}
+  .nav{justify-content:space-between}
+}
+@media (max-width:560px){
+  .pourover-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .stats{gap:24px}
+  .hero-copy h1{font-size:clamp(2.6rem,12vw,4rem)}
+}
+@media (max-width:360px){
+  .nav{padding:8px 8px 8px 16px}
+  .nav-logo{font-size:1.4rem}
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .reveal{opacity:1 !important;transform:none !important}
+  .droplet,.hero-badge,.map-pin .pin-ico{animation:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" aria-label="Primary">
+  <div class="nav-links">
+    <a href="#coffee">Coffee</a>
+    <a href="#menu">Menu</a>
+  </div>
+  <a href="#top" class="nav-logo">Milk<b>Brew</b></a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#story">Story</a>
+      <a href="#visit">Visit</a>
+    </div>
+    <button class="nav-cart" aria-label="Cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="dot" id="cartCount">0</span>
+    </button>
+    <button class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- mobile full-screen overlay -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Main menu">
+  <button class="mm-close" id="mmClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  <a href="#coffee" data-mm>Coffee</a>
+  <a href="#menu" data-mm>Menu</a>
+  <a href="#story" data-mm>Story</a>
+  <a href="#visit" data-mm>Visit</a>
+  <a href="#take" data-mm>Take it Home</a>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero section" id="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">Soft open · Full menu live</span>
+      <h1 class="script">Milk Brew<span class="l2">Coffee House</span></h1>
+      <p class="hero-desc">Coffee steeped in cold milk overnight — smooth, creamy, and low on bitterness. One slow sip and you'll get it.</p>
+      <div class="price-row">
+        <span class="price-now">$6</span>
+        <span class="price-was">$7.50</span>
+        <span class="price-tag">Signature</span>
+      </div>
+      <div class="size-row" role="group" aria-label="Size selector">
+        <button class="size-btn" data-size="Small">Small</button>
+        <button class="size-btn active" data-size="Medium">Medium</button>
+        <button class="size-btn" data-size="Large">Large</button>
+      </div>
+      <div class="controls-row">
+        <div class="stepper" aria-label="Quantity">
+          <button id="qtyMinus" aria-label="Decrease quantity">−</button>
+          <span class="val" id="qtyVal">1</span>
+          <button id="qtyPlus" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="btn-primary" id="orderBtn">
+          Order Now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal side">
+      <!-- inline SVG splash motif -->
+      <svg class="splash" viewBox="0 0 500 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#D9A24F" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#C08A3E" stop-opacity="0.5"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3A2A1D"/>
+            <stop offset="100%" stop-color="#241811"/>
+          </linearGradient>
+        </defs>
+        <path d="M120,120 C160,80 240,90 280,150 C320,210 280,290 210,290 C140,290 80,230 90,170 C95,140 100,135 120,120 Z" fill="url(#g1)" opacity="0.85"/>
+        <path d="M340,380 C380,360 430,390 420,440 C410,490 350,500 320,470 C290,440 300,400 340,380 Z" fill="url(#g2)" opacity="0.7"/>
+        <circle class="droplet" cx="60" cy="200" r="10" fill="#D9A24F"/>
+        <circle class="droplet d2" cx="440" cy="120" r="7" fill="#C08A3E"/>
+        <circle class="droplet d3" cx="380" cy="510" r="12" fill="#D9A24F"/>
+        <circle class="droplet d4" cx="70" cy="460" r="8" fill="#C08A3E"/>
+        <circle class="droplet d5" cx="470" cy="320" r="6" fill="#D9A24F"/>
+      </svg>
+      <div class="hero-photo-wrap" id="heroPhoto">
+        <img src="https://images.pexels.com/photos/2159153/pexels-photo-2159153.jpeg?auto=compress&cs=tinysrgb&h=900&w=720" alt="Barista pouring steamed milk to create latte art in a coffee cup" />
+      </div>
+      <div class="hero-badge">
+        <div class="b-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+        </div>
+        <div>
+          <div class="b-t">Signature</div>
+          <div class="b-s">House Special</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHOOSE COFFEE ============ -->
+<section class="choose section" id="coffee">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Choose your coffee</span>
+      <span class="script">Four ways to brew</span>
+      <h2>Find the one that's yours.</h2>
+    </div>
+    <div class="choose-grid">
+      <div class="choose-list reveal">
+        <button class="opt-row active" data-opt="0">
+          <div>
+            <div class="opt-name">Classic Pour Over</div>
+            <div class="opt-notes">Clean · Bright · Floral</div>
+          </div>
+          <div class="opt-price">$5</div>
+        </button>
+        <button class="opt-row" data-opt="1">
+          <div>
+            <div class="opt-name">Gesha Reserve</div>
+            <div class="opt-notes">Jasmine · Stone Fruit · Honey</div>
+          </div>
+          <div class="opt-price">$8</div>
+        </button>
+        <button class="opt-row" data-opt="2">
+          <div>
+            <div class="opt-name">Ceramic Cup Single</div>
+            <div class="opt-notes">Balanced · Caramel · Soft</div>
+          </div>
+          <div class="opt-price">$5</div>
+        </button>
+        <button class="opt-row" data-opt="3">
+          <div>
+            <div class="opt-name">Dark Wood Drip</div>
+            <div class="opt-notes">Bold · Chocolate · Smoky</div>
+          </div>
+          <div class="opt-price">$6</div>
+        </button>
+      </div>
+      <div class="choose-stage reveal side" id="chooseStage">
+        <img class="stage-img active" src="https://images.pexels.com/photos/9784908/pexels-photo-9784908.jpeg?auto=compress&cs=tinysrgb&h=900&w=720" alt="Overhead pour-over coffee brewing with kettle and scale on wood" />
+        <img class="stage-img" src="https://images.pexels.com/photos/30707441/pexels-photo-30707441.jpeg?auto=compress&cs=tinysrgb&h=900&w=720" alt="Latte with latte art in a rustic ceramic cup on a wooden table" />
+        <img class="stage-img" src="https://images.pexels.com/photos/32420130/pexels-photo-32420130.jpeg?auto=compress&cs=tinysrgb&h=900&w=720" alt="Cappuccino with heart-shaped latte art in a blue ceramic cup" />
+        <img class="stage-img" src="https://images.pexels.com/photos/10589829/pexels-photo-10589829.jpeg?auto=compress&cs=tinysrgb&h=900&w=720" alt="Black coffee cup on a rustic wooden table with dramatic lighting" />
+        <div class="stage-tag">
+          <div class="st-name" id="stageName">Classic Pour Over</div>
+          <div class="st-notes" id="stageNotes">Clean · Bright · Floral</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="section" id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Full menu</span>
+      <span class="script">Everything's already live</span>
+      <h2>The whole board.</h2>
+    </div>
+    <div class="menu-grid reveal">
+      <div class="menu-col">
+        <h3>Coffee</h3>
+        <div class="menu-item"><div><div class="mi-name">Espresso</div><span class="mi-desc">Single shot, pulled to order</span></div><div class="mi-price">$3.0</div></div>
+        <div class="menu-item"><div><div class="mi-name">Americano</div><span class="mi-desc">Espresso + hot water</span></div><div class="mi-price">$3.5</div></div>
+        <div class="menu-item"><div><div class="mi-name">Macchiato</div><span class="mi-desc">Espresso marked with foam</span></div><div class="mi-price">$3.75</div></div>
+        <div class="menu-item"><div><div class="mi-name">Cortado</div><span class="mi-desc">Equal espresso & steamed milk</span></div><div class="mi-price">$4.0</div></div>
+        <div class="menu-item"><div><div class="mi-name">Cappuccino</div><span class="mi-desc">Espresso, steamed milk, foam</span></div><div class="mi-price">$4.5</div></div>
+        <div class="menu-item"><div><div class="mi-name">Latte</div><span class="mi-desc">Smooth, milk-forward</span></div><div class="mi-price">$4.75</div></div>
+        <div class="menu-item"><div><div class="mi-name">Flavored Latte</div><span class="mi-desc">Vanilla, hazelnut, or caramel</span></div><div class="mi-price">$5.25</div></div>
+        <div class="menu-item"><div><div class="mi-name">Cold Brew</div><span class="mi-desc">18-hour steep, smooth & low-acid</span></div><div class="mi-price">$5.0</div></div>
+      </div>
+      <div class="menu-col">
+        <h3>Signature Drinks</h3>
+        <div class="menu-item"><div><div class="mi-name">Milk Brew</div><span class="mi-desc">Coffee steeped in milk overnight</span></div><div class="mi-price">$6.0</div></div>
+        <div class="menu-item"><div><div class="mi-name">Milk Brew — Vanilla</div><span class="mi-desc">Madagascar vanilla bean</span></div><div class="mi-price">$6.5</div></div>
+        <div class="menu-item"><div><div class="mi-name">Milk Brew — Mocha</div><span class="mi-desc">Single-origin cocoa nibs</span></div><div class="mi-price">$6.5</div></div>
+        <div class="menu-item"><div><div class="mi-name">Milk Brew — Honey Oat</div><span class="mi-desc">Local honey, oat milk base</span></div><div class="mi-price">$6.75</div></div>
+      </div>
+    </div>
+
+    <div class="pourover-block reveal">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="eyebrow">Pour Over</span>
+        <span class="script">Single origin, rotating</span>
+        <h2>Four origins, today.</h2>
+      </div>
+      <div class="pourover-grid">
+        <div class="origin-card reveal pop">
+          <svg class="splash-accent" viewBox="0 0 100 100" aria-hidden="true"><path d="M20,20 C40,10 70,20 75,45 C80,70 50,85 30,75 C10,65 5,40 20,20Z" fill="#C08A3E"/><circle cx="85" cy="80" r="6" fill="#D9A24F"/></svg>
+          <div class="oc-origin">Ethiopia · Yirgacheffe</div>
+          <div class="oc-name">Bergundi Lot</div>
+          <div class="oc-farmer">Farmer: Tadesse Bergundi</div>
+          <div class="oc-notes">Lavender, lemon zest, black tea finish.</div>
+          <div class="flavor-bar">
+            <div class="fb-row">
+              <div class="fb-labels"><span>Light</span><span>Dark</span></div>
+              <div class="fb-track"><div class="fb-dot" style="left:18%"></div></div>
+            </div>
+            <div class="fb-row">
+              <div class="fb-labels"><span>Clean</span><span>Funky</span></div>
+              <div class="fb-track"><div class="fb-dot" style="left:30%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="origin-card reveal pop">
+          <svg class="splash-accent" viewBox="0 0 100 100" aria-hidden="true"><path d="M20,20 C40,10 70,20 75,45 C80,70 50,85 30,75 C10,65 5,40 20,20Z" fill="#C08A3E"/><circle cx="85" cy="80" r="6" fill="#D9A24F"/></svg>
+          <div class="oc-origin">Colombia · Huila</div>
+          <div class="oc-name">Las Margaritas</div>
+          <div class="oc-farmer">Farmer: Margarita Salazar</div>
+          <div class="oc-notes">Milk chocolate, red apple, walnut.</div>
+          <div class="flavor-bar">
+            <div class="fb-row">
+              <div class="fb-labels"><span>Light</span><span>Dark</span></div>
+              <div class="fb-track"><div class="fb-dot" style="left:55%"></div></div>
+            </div>
+            <div class="fb-row">
+              <div class="fb-labels"><span>Clean</span><span>Funky</span></div>
+              <div class="fb-track"><div class="fb-dot" style="left:45%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="origin-card reveal pop">
+          <svg class="splash-accent" viewBox="0 0 100 100" aria-hidden="true"><path d="M20,20 C40,10 70,20 75,45 C80,70 50,85 30,75 C10,65 5,40 20,20Z" fill="#C08A3E"/><circle cx="85" cy="80" r="6" fill="#D9A24F"/></svg>
+          <div class="oc-origin">Kenya · Nyeri</div>
+          <div class="oc-name">Gatugi AA</div>
+          <div class="oc-farmer">Farmer: Gatugi Co-op</div>
+          <div class="oc-notes">Blackcurrant, tomato, cane sugar.</div>
+          <div class="flavor-bar">
+            <div class="fb-row">
+              <div class="fb-labels"><span>Light</span><span>Dark</span></div>
+              <div class="fb-track"><div class="fb-dot" style="left:32%"></div></div>
+            </div>
+            <div class="fb-row">
+              <div class="fb-labels"><span>Clean</span><span>Funky</span></div>
+              <div class="fb-track"><div class="fb-dot" style="left:72%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="origin-card reveal pop">
+          <svg class="splash-accent" viewBox="0 0 100 100" aria-hidden="true"><path d="M20,20 C40,10 70,20 75,45 C80,70 50,85 30,75 C10,65 5,40 20,20Z" fill="#C08A3E"/><circle cx="85" cy="80" r="6" fill="#D9A24F"/></svg>
+          <div class="oc-origin">Guatemala · Huehuetenango</div>
+          <div class="oc-name">El Injerto</div>
+          <div class="oc-farmer">Farmer: Arturo Aguirre</div>
+          <div class="oc-notes">Dark cocoa, orange peel, brown sugar.</div>
+          <div class="flavor-bar">
+            <div class="fb-row">
+              <div class="fb-labels"><span>Light</span><span>Dark</span></div>
+              <div class="fb-track"><div class="fb-dot" style="left:68%"></div></div>
+            </div>
+            <div class="fb-row">
+              <div class="fb-labels"><span>Clean</span><span>Funky</span></div>
+              <div class="fb-track"><div class="fb-dot" style="left:38%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="menu-footnote">Whole, oat, almond, and 2% milk available on any drink — no upcharge. Beans roasted by <a href="https://www.blackwhitecoffee.com" target="_blank" rel="noopener">Black &amp; White Coffee Roasters</a>, Raleigh, NC. Pour over origins rotate weekly; ask your barista what's pouring today.</p>
+  </div>
+</section>
+
+<!-- ============ STORY ============ -->
+<section class="section" id="story">
+  <div class="wrap story-grid">
+    <div class="story-photo reveal side">
+      <img src="https://images.pexels.com/photos/34338427/pexels-photo-34338427.jpeg?auto=compress&cs=tinysrgb&h=750&w=940" alt="Warm rustic coffee shop interior with wooden furniture and soft lighting" />
+    </div>
+    <div class="story-copy reveal">
+      <span class="eyebrow">Our story</span>
+      <span class="script" style="font-size:1.5rem;color:var(--gold);display:block;margin:6px 0">A little shop, a slow idea</span>
+      <h2 style="font-size:clamp(2rem,4vw,3rem);margin-bottom:18px">We steep coffee in milk overnight. That's the whole idea.</h2>
+      <p>It started with a forgotten jar in the fridge — ground coffee, cold milk, twelve hours. The next morning it was smooth, sweet, and nothing like cold brew. We've been perfecting it ever since.</p>
+      <p>Our beans come from Black &amp; White Coffee Roasters in Raleigh, NC — people who treat sourcing like a craft. We brew small, we brew slow, and we're soft-open with the full menu already live.</p>
+      <div class="stats">
+        <div class="stat"><div class="n">12hr</div><div class="l">Overnight steep</div></div>
+        <div class="stat"><div class="n">4</div><div class="l">Pour over origins</div></div>
+        <div class="stat"><div class="n">100%</div><div class="l">Small-batch roasted</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAKE IT HOME ============ -->
+<section class="take section" id="take">
+  <div class="wrap">
+    <div class="take-grid">
+      <div class="take-photo reveal side">
+        <img src="https://images.pexels.com/photos/19162213/pexels-photo-19162213.jpeg?auto=compress&cs=tinysrgb&h=750&w=940" alt="Macro close-up of roasted coffee beans on a dark surface" />
+      </div>
+      <div class="take-copy reveal">
+        <span class="eyebrow">Take it home</span>
+        <span class="script" style="font-size:1.5rem;color:var(--gold-bright);display:block;margin:6px 0">Brew it yourself</span>
+        <h2 style="font-size:clamp(2rem,4vw,3rem);color:var(--cream);margin-bottom:18px">Same beans. Your kitchen.</h2>
+        <p>Each bag is roasted to order by Black &amp; White and ships within 48 hours of roast. We print brew notes on every bag — grind, ratio, time — so your first cup tastes like ours.</p>
+      </div>
+    </div>
+    <div class="bag-grid">
+      <div class="bag-card reveal pop">
+        <svg class="splash-accent" viewBox="0 0 120 120" aria-hidden="true"><path d="M25,25 C50,10 85,25 90,55 C95,85 60,100 35,85 C10,70 10,45 25,25Z" fill="#D9A24F"/><circle cx="100" cy="95" r="8" fill="#C08A3E"/></svg>
+        <div class="bag-name">Milk Brew Blend</div>
+        <div class="bag-desc">Our house blend, dialed for overnight milk steeping. Chocolate, cream, brown sugar.</div>
+        <div class="bag-row">
+          <div class="bag-price">$18 / 12oz</div>
+          <button class="bag-add" data-bag="Milk Brew Blend">
+            <span class="add-label">Add to cart</span>
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          </button>
+        </div>
+      </div>
+      <div class="bag-card reveal pop">
+        <svg class="splash-accent" viewBox="0 0 120 120" aria-hidden="true"><path d="M25,25 C50,10 85,25 90,55 C95,85 60,100 35,85 C10,70 10,45 25,25Z" fill="#D9A24F"/><circle cx="100" cy="95" r="8" fill="#C08A3E"/></svg>
+        <div class="bag-name">Pour Over — Ethiopia</div>
+        <div class="bag-desc">Bright and floral. Lavender, lemon zest, black tea. Best as a clean pour over.</div>
+        <div class="bag-row">
+          <div class="bag-price">$22 / 12oz</div>
+          <button class="bag-add" data-bag="Pour Over Ethiopia">
+            <span class="add-label">Add to cart</span>
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          </button>
+        </div>
+      </div>
+      <div class="bag-card reveal pop">
+        <svg class="splash-accent" viewBox="0 0 120 120" aria-hidden="true"><path d="M25,25 C50,10 85,25 90,55 C95,85 60,100 35,85 C10,70 10,45 25,25Z" fill="#D9A24F"/><circle cx="100" cy="95" r="8" fill="#C08A3E"/></svg>
+        <div class="bag-name">Espresso — Las Margaritas</div>
+        <div class="bag-desc">Dark and balanced. Milk chocolate, red apple, walnut. Pulled as espresso or moka pot.</div>
+        <div class="bag-row">
+          <div class="bag-price">$20 / 12oz</div>
+          <button class="bag-add" data-bag="Las Margaritas Espresso">
+            <span class="add-label">Add to cart</span>
+            <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Testimonials</span>
+      <span class="script">People are talking</span>
+      <h2>Soft open, loud fans.</h2>
+    </div>
+    <div class="tst-grid">
+      <div class="tst-card reveal pop">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+        </div>
+        <p class="tst-quote">"The Milk Brew is unreal. I don't know how coffee this smooth still tastes like coffee. I've been back four days in a row."</p>
+        <div class="tst-name">Maya R.</div>
+        <div class="tst-role">Regular, week one</div>
+      </div>
+      <div class="tst-card reveal pop">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+        </div>
+        <p class="tst-quote">"Their pour over flight is the best $15 I've spent this year. The Gesha lot made me understand what 'floral' actually means."</p>
+        <div class="tst-name">Devin K.</div>
+        <div class="tst-role">Home barista</div>
+      </div>
+      <div class="tst-card reveal pop">
+        <div class="stars" aria-label="5 out of 5 stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z"/></svg>
+        </div>
+        <p class="tst-quote">"Cozy spot, great light, no laptop army. The honey oat Milk Brew is my new afternoon ritual. Don't change a thing."</p>
+        <div class="tst-name">Priya S.</div>
+        <div class="tst-role">Neighborhood local</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="visit section" id="visit">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Visit us</span>
+      <span class="script">Come say hi</span>
+      <h2>We're soft-open, doors wide.</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="reveal">
+        <h3 style="font-family:var(--font-serif);font-size:1.3rem;margin-bottom:4px">Hours</h3>
+        <div class="hours-list">
+          <div class="hours-row"><span>Mon</span><span class="closed">Closed</span></div>
+          <div class="hours-row"><span>Tue – Fri</span><span>7am – 6pm</span></div>
+          <div class="hours-row"><span>Saturday</span><span>8am – 7pm</span></div>
+          <div class="hours-row"><span>Sunday</span><span>8am – 4pm</span></div>
+        </div>
+        <a class="btn-outline" href="https://www.google.com/maps/search/?api=1&query=Milk+Brew+Coffee+House+Raleigh+NC" target="_blank" rel="noopener">
+          Get Directions
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        </a>
+      </div>
+      <div class="map-box reveal side">
+        <div class="map-pin">
+          <div class="pin-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="pin-addr">418 Foster Street</div>
+          <div class="pin-city">Raleigh, NC</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MEET BRU ============ -->
+<section class="bru section" id="bru">
+  <div class="wrap bru-grid">
+    <div class="reveal">
+      <span class="eyebrow">Meet Bru</span>
+      <span class="script" style="font-size:1.5rem;color:var(--gold);display:block;margin:6px 0">Your coffee concierge</span>
+      <h2 style="font-size:clamp(2rem,4vw,3rem);margin-bottom:14px">Got a question? Ask Bru.</h2>
+      <p class="muted" style="max-width:48ch">Bru is the little chat bubble in the corner. Ask about the menu, book a table, or check hours — it answers in seconds. (It's a demo for now, but it knows the menu by heart.)</p>
+      <div class="bru-features">
+        <div class="bru-feat">
+          <div class="bf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div><h4>Instant answers</h4><p>Menu, hours, reservations — no waiting on hold, no scrolling.</p></div>
+        </div>
+        <div class="bru-feat">
+          <div class="bf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div><h4>Book a table</h4><p>Tap a chip, pick a time. Bru walks you through it.</p></div>
+        </div>
+        <div class="bru-feat">
+          <div class="bf-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><h4>Always open</h4><p>Even when we're closed Mondays, Bru's taking notes for Tuesday.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal side">
+      <div class="chat-mock">
+        <div class="cm-head">
+          <div class="cm-ava">B</div>
+          <div>
+            <div class="cm-name">Bru</div>
+            <div class="cm-status">Online · replies instantly</div>
+          </div>
+        </div>
+        <div class="cm-bubble bot">Hey! I'm Bru. Ask me about the menu, book a table, or check our hours.</div>
+        <div class="cm-bubble user">What's a Milk Brew?</div>
+        <div class="cm-bubble bot">Our signature — coffee steeped in cold milk overnight. Smooth, creamy, low bitterness. $6, and worth every sip.</div>
+        <div class="cm-chips">
+          <span class="cm-chip">Menu</span>
+          <span class="cm-chip">Book a table</span>
+          <span class="cm-chip">Hours</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="news section" id="news">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Newsletter</span>
+      <span class="script">Stay in the loop</span>
+      <h2>New origins, new brews, first dibs.</h2>
+    </div>
+    <form class="news-form reveal" id="newsForm" novalidate>
+      <input type="email" id="newsEmail" placeholder="you@example.com" aria-label="Email address" required />
+      <button type="submit" id="newsBtn">Subscribe</button>
+    </form>
+    <p class="news-note" id="newsNote">No spam. One email a week, maybe two when a new origin lands.</p>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="cta" id="cta">
+  <div class="wrap reveal">
+    <h2>Come get steeped.</h2>
+    <p>Soft-open, full menu live, and the Milk Brew is pouring now. 418 Foster Street, Raleigh.</p>
+    <a href="#visit" class="btn-primary">
+      Find us
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Milk<b>Brew</b></div>
+        <p class="footer-tag">Specialty coffee, steeped slow. Home of the overnight Milk Brew.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <a href="#coffee">Coffee</a>
+        <a href="#menu">Menu</a>
+        <a href="#story">Story</a>
+        <a href="#take">Take it home</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="#visit">418 Foster Street</a>
+        <a href="#visit">Raleigh, NC</a>
+        <a href="mailto:hello@milkbrew.coffee">hello@milkbrew.coffee</a>
+        <a href="tel:+19195550199">(919) 555-0199</a>
+      </div>
+      <div class="footer-col">
+        <h5>Follow</h5>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Newsletter</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Milk Brew Coffee House. All rights reserved.</span>
+      <span>Beans by Black &amp; White Coffee Roasters · Raleigh, NC</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CHAT WIDGET (Bru) ============ -->
+<button class="chat-launch" id="chatLaunch" aria-label="Open chat with Bru">
+  <span class="pulse" aria-hidden="true"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-label="Chat with Bru">
+  <div class="chat-head">
+    <div class="ch-ava">B</div>
+    <div>
+      <div class="ch-name">Bru</div>
+      <div class="ch-sub">Demo · usually replies instantly</div>
+    </div>
+    <button class="ch-close" id="chatClose" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot">Hey, I'm Bru! Ask me about the menu, book a table, or check our hours. (This is a demo — no real backend, just canned replies.)</div>
+  </div>
+  <div class="chat-chips" id="chatChips">
+    <button class="chat-chip">Menu</button>
+    <button class="chat-chip">Book a table</button>
+    <button class="chat-chip">Hours</button>
+  </div>
+  <form class="chat-input-row" id="chatForm">
+    <input type="text" id="chatInput" placeholder="Type a message…" aria-label="Message" autocomplete="off" />
+    <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+  </form>
+</div>
+
+<script>
+/* ============================================================
+   MILK BREW — interactions
+   No build step. Plain addEventListener, no inline onclick.
+   ============================================================ */
+(function(){
+  'use strict';
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- MOBILE NAV ---------- */
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mmClose = document.getElementById('mmClose');
+  function openMenu(){
+    mobileMenu.classList.add('open');
+    burger.setAttribute('aria-expanded','true');
+    document.body.style.overflow='hidden';
+  }
+  function closeMenu(){
+    mobileMenu.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    document.body.style.overflow='';
+  }
+  burger.addEventListener('click', openMenu);
+  mmClose.addEventListener('click', closeMenu);
+  document.querySelectorAll('[data-mm]').forEach(a=>a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeMenu(); });
+
+  /* ---------- HERO QUANTITY STEPPER ---------- */
+  let qty=1;
+  const qtyVal=document.getElementById('qtyVal');
+  const qMinus=document.getElementById('qtyMinus');
+  const qPlus=document.getElementById('qtyPlus');
+  function renderQty(){
+    qtyVal.textContent=qty;
+    qMinus.disabled = qty<=1;
+    qPlus.disabled  = qty>=9;
+  }
+  qMinus.addEventListener('click',()=>{ if(qty>1){qty--; renderQty();} });
+  qPlus.addEventListener('click', ()=>{ if(qty<9){qty++; renderQty();} });
+  renderQty();
+
+  /* ---------- SIZE SELECTOR ---------- */
+  document.querySelectorAll('.size-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  /* ---------- ORDER BUTTON -> SCROLL TO MENU ---------- */
+  document.getElementById('orderBtn').addEventListener('click',()=>{
+    document.getElementById('menu').scrollIntoView({behavior:prefersReduced?'auto':'smooth', block:'start'});
+  });
+
+  /* ---------- HERO PHOTO TILT ---------- */
+  const heroPhoto=document.getElementById('heroPhoto');
+  const heroVisual=heroPhoto.parentElement;
+  if(!prefersReduced && window.matchMedia('(pointer:fine)').matches){
+    heroVisual.addEventListener('mousemove',(e)=>{
+      const r=heroVisual.getBoundingClientRect();
+      const cx=(e.clientX-r.left)/r.width - .5;
+      const cy=(e.clientY-r.top)/r.height - .5;
+      heroPhoto.style.transform=`rotateY(${cx*10}deg) rotateX(${-cy*10}deg)`;
+    });
+    heroVisual.addEventListener('mouseleave',()=>{ heroPhoto.style.transform=''; });
+  }
+
+  /* ---------- CHOOSE COFFEE STAGE ---------- */
+  const opts=[
+    {name:'Classic Pour Over', notes:'Clean · Bright · Floral'},
+    {name:'Gesha Reserve', notes:'Jasmine · Stone Fruit · Honey'},
+    {name:'Ceramic Cup Single', notes:'Balanced · Caramel · Soft'},
+    {name:'Dark Wood Drip', notes:'Bold · Chocolate · Smoky'}
+  ];
+  const rows=document.querySelectorAll('.opt-row');
+  const imgs=document.querySelectorAll('.stage-img');
+  const stageName=document.getElementById('stageName');
+  const stageNotes=document.getElementById('stageNotes');
+  rows.forEach(row=>{
+    row.addEventListener('click',()=>{
+      const i=+row.dataset.opt;
+      rows.forEach(r=>r.classList.remove('active'));
+      row.classList.add('active');
+      imgs.forEach(im=>im.classList.remove('active'));
+      imgs[i].classList.add('active');
+      stageName.textContent=opts[i].name;
+      stageNotes.textContent=opts[i].notes;
+    });
+  });
+
+  /* ---------- BAG ADD-TO-CART ---------- */
+  let cartCount=0;
+  const cartDot=document.getElementById('cartCount');
+  document.querySelectorAll('.bag-add').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(btn.classList.contains('added')) return;
+      btn.classList.add('added');
+      cartCount++;
+      cartDot.textContent=cartCount;
+      cartDot.animate([{transform:'scale(.4)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:300,easing:'ease-out'});
+      setTimeout(()=>btn.classList.remove('added'),2200);
+    });
+  });
+
+  /* ---------- NEWSLETTER ---------- */
+  const newsForm=document.getElementById('newsForm');
+  const newsBtn=document.getElementById('newsBtn');
+  const newsNote=document.getElementById('newsNote');
+  const newsEmail=document.getElementById('newsEmail');
+  newsForm.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const v=newsEmail.value.trim();
+    const ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if(!ok){
+      newsNote.textContent='That email looks off — mind double-checking?';
+      newsNote.style.color='#b35c2a';
+      return;
+    }
+    newsBtn.textContent='Subscribed ✓';
+    newsBtn.classList.add('subscribed');
+    newsNote.textContent='You\'re on the list. Talk soon.';
+    newsNote.style.color='var(--muted)';
+    newsEmail.value='';
+    newsEmail.disabled=true;
+    setTimeout(()=>{
+      newsBtn.textContent='Subscribe';
+      newsBtn.classList.remove('subscribed');
+      newsEmail.disabled=false;
+      newsNote.textContent='No spam. One email a week, maybe two when a new origin lands.';
+    },2500);
+  });
+
+  /* ---------- CHAT WIDGET (Bru) — simulated demo, no backend ---------- */
+  const chatLaunch=document.getElementById('chatLaunch');
+  const chatPanel=document.getElementById('chatPanel');
+  const chatClose=document.getElementById('chatClose');
+  const chatBody=document.getElementById('chatBody');
+  const chatForm=document.getElementById('chatForm');
+  const chatInput=document.getElementById('chatInput');
+  const chatChips=document.getElementById('chatChips');
+
+  // canned responses — keyword matched, demo only
+  const responses=[
+    {keys:['menu'], reply:"Here's the gist: Espresso $3, Latte $4.75, Cold Brew $5, and our signature Milk Brew $6 (steeped overnight in milk). Pour overs rotate weekly — four origins today. Full menu's on the page above me!"},
+    {keys:['book','table','reservation','reserve'], reply:"Happy to help book a table! For this demo, just pick a time and party size and we'll note it. (In the real thing this would ping our reservation system.) What time works?"},
+    {keys:['hour','open','close','time'], reply:"We're open Tue–Fri 7am–6pm, Sat 8am–7pm, Sun 8am–4pm. Closed Mondays. Come say hi!"},
+    {keys:['milk brew','milkbrew','signature'], reply:"Milk Brew is our signature — coffee steeped in cold milk for 12 hours overnight. Smooth, creamy, low bitterness. $6 for a medium. It's kind of the whole reason we exist."},
+    {keys:['address','where','location','direction'], reply:"418 Foster Street, Raleigh, NC. Tap 'Get Directions' on the Visit section and Maps will take it from there."},
+    {keys:['bean','roast','black','white'], reply:"All our beans come from Black & White Coffee Roasters in Raleigh, NC — they roast to order and we brew within two weeks of roast. Small batch, sourced direct."},
+    {keys:['hi','hello','hey','sup'], reply:"Hey! I'm Bru. Ask me about the menu, book a table, or check our hours. (Demo mode — canned replies, no real backend.)"},
+    {keys:['thank','thanks'], reply:"Anytime. Come thirsty."}
+  ];
+  const fallback="Good question — I'm just a demo bot for now, but the team can help in person at 418 Foster Street, or tap 'Book a table' and we'll get you sorted. Try asking about the menu, hours, or the Milk Brew!";
+
+  function matchReply(text){
+    const t=text.toLowerCase();
+    for(const r of responses){
+      if(r.keys.some(k=>t.includes(k))) return r.reply;
+    }
+    return fallback;
+  }
+  function addMsg(text,who){
+    const d=document.createElement('div');
+    d.className='chat-msg '+(who==='user'?'user':'bot');
+    d.textContent=text;
+    chatBody.appendChild(d);
+    chatBody.scrollTop=chatBody.scrollHeight;
+  }
+  function botReply(text){
+    setTimeout(()=>addMsg(matchReply(text),'bot'), prefersReduced?100:550);
+  }
+
+  chatLaunch.addEventListener('click',()=>{
+    const isOpen=chatPanel.classList.toggle('open');
+    chatLaunch.setAttribute('aria-expanded', isOpen?'true':'false');
+    if(isOpen) setTimeout(()=>chatInput.focus(),350);
+  });
+  chatClose.addEventListener('click',()=>chatPanel.classList.remove('open'));
+  chatForm.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const v=chatInput.value.trim();
+    if(!v) return;
+    addMsg(v,'user');
+    chatInput.value='';
+    botReply(v);
+  });
+  chatChips.querySelectorAll('.chat-chip').forEach(chip=>{
+    chip.addEventListener('click',()=>{
+      addMsg(chip.textContent,'user');
+      botReply(chip.textContent);
+    });
+  });
+
+  /* ---------- SCROLL REVEAL ---------- */
+  const revealEls=document.querySelectorAll('.reveal');
+  if(prefersReduced || !('IntersectionObserver' in window)){
+    revealEls.forEach(el=>el.classList.add('in'));
+  } else {
+    const io=new IntersectionObserver((entries)=>{
+      entries.forEach((entry,i)=>{
+        if(entry.isIntersecting){
+          // stagger grids
+          const sibs=[...entry.target.parentElement.children].filter(c=>c.classList.contains('reveal'));
+          const idx=sibs.indexOf(entry.target);
+          entry.target.style.transitionDelay=(idx>0?Math.min(idx*90,360):0)+'ms';
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    revealEls.forEach(el=>io.observe(el));
+  }
+
+  /* ---------- SMOOTH ANCHOR (account for sticky nav) ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',(e)=>{
+      const id=a.getAttribute('href');
+      if(id.length<=1) return;
+      const el=document.querySelector(id);
+      if(!el) return;
+      e.preventDefault();
+      el.scrollIntoView({behavior:prefersReduced?'auto':'smooth', block:'start'});
+    });
+  });
+})();
+</script>
+</body>
+</html>
